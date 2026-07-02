@@ -2,6 +2,20 @@
 
 This log records lightweight maintenance passes for Tax AI. It is intended to keep the open source project visibly maintained without creating noisy code churn.
 
+## 2026-07-02
+
+### Repository Health
+
+- Open issues were focused on README screenshots and ongoing weekly maintenance.
+- `v0.3.0` remains the latest public release.
+- Public traction remains 60+ GitHub stars and 2 forks.
+
+### Documentation Follow-up
+
+- Added module screenshots for the invoice workbench and AI tax assistant.
+- Marked TAI-015 as `Done` in the collaboration queue.
+- Issue #31 can be closed after this update is merged.
+
 ## 2026-06-30
 
 ### Repository Health
