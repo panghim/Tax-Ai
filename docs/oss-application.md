@@ -57,6 +57,6 @@ The project is a good fit for Codex because much of the work is repo-wide and re
 
 ## Near-Term Milestones
 
-1. Add additional README screenshots for module-specific views.
-2. Prepare an updated Codex for OSS application with `v0.3.0` evidence.
-3. Continue weekly maintenance while the support application is pending.
+1. Prepare an updated Codex for OSS application with `v0.3.0` evidence.
+2. Continue weekly maintenance while the support application is pending.
+3. Add policy-source metadata for tax-sensitive outputs.

@@ -21,6 +21,16 @@ The demo is a browser-only framework preview. AI calls that require external cre
 
 ![Tax AI dashboard screenshot](docs/assets/screenshots/tax-ai-dashboard.png)
 
+## Screenshots
+
+### Invoice Workbench
+
+![Tax AI invoice workbench screenshot](docs/assets/screenshots/tax-ai-invoice-workbench.jpg)
+
+### AI Tax Assistant
+
+![Tax AI assistant screenshot](docs/assets/screenshots/tax-ai-ai-assistant.jpg)
+
 ## Architecture
 
 ```mermaid
