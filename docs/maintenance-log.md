@@ -2,6 +2,24 @@
 
 This log records lightweight maintenance passes for Tax AI. It is intended to keep the open source project visibly maintained without creating noisy code churn.
 
+## 2026-07-06
+
+### Repository Health
+
+- `main` is up to date.
+- Open PR count is zero.
+- Open issue count is one: TAI-011 weekly collaboration queue and release readiness maintenance.
+- `loyputh` retains `write` access.
+- `v0.3.0` remains the latest public release.
+- Public traction remains 60+ GitHub stars and 2 forks.
+
+### Queue Changes
+
+- Marked TAI-001 as `Done` because the framework baseline is already represented in the public releases and documentation.
+- Marked TAI-013 as `Done` because PR #36 has been merged.
+- Marked TAI-016 as `Done` because PR #38 has been merged.
+- Refreshed TAI-011 with the current heartbeat maintenance state.
+
 ## 2026-07-02
 
 ### Repository Health
