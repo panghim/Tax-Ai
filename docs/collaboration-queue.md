@@ -24,7 +24,7 @@ This repository uses a lightweight queue so Cursor and Codex can work independen
 
 | ID | State | Owner | Area | Task | Checks | Handoff |
 | --- | --- | --- | --- | --- | --- | --- |
-| TAI-001 | Review | Codex | Framework | Establish open source README, architecture docs, module registry and collaboration queue | `npm run check` | Framework baseline implemented and verified on `codex/refresh-tax-ai-collab-framework`. |
+| TAI-001 | Done | Codex | Framework | Establish open source README, architecture docs, module registry and collaboration queue | `npm run check` | Completed in the open source framework baseline and subsequent release documentation. |
 | TAI-002 | Done | loyputh | App shell | Move localStorage load/save and backup import/export out of `App.tsx` into a workspace persistence service | `npm run check` | Completed in PR #19. |
 | TAI-003 | Done | loyputh | AI services | Introduce a model provider interface for Gemini, DeepSeek and Doubao adapters | `npm run check` | Completed in PR #15. |
 | TAI-004 | Done | loyputh | Domain logic | Extract deterministic tax summary, payroll tax and surcharge calculations into pure functions with tests | `npm run check` | Completed in PR #17. |
@@ -34,12 +34,12 @@ This repository uses a lightweight queue so Cursor and Codex can work independen
 | TAI-008 | Done | Codex | Governance | Add issue templates, PR template and release checklist for public contributors | `npm run check` | Completed in PR #2. |
 | TAI-009 | Done | Codex | OSS readiness | Configure GitHub topics, create public issues for backlog tasks and publish `v0.1.0` release | GitHub issue/release checks | Completed: topics configured, public issues created, and `v0.1.0` release published. |
 | TAI-010 | Done | loyputh + Codex | Maintainer onboarding | Accept collaborator invitation, choose a first issue, and open a small scoped PR | `npm run check` | Completed: `loyputh` has write access and opened multiple passing PRs. |
-| TAI-011 | Active | Codex | Maintenance rhythm | Keep the collaboration queue, public issues, and release readiness notes updated weekly | GitHub issue/release checks | 2026-06-11 merge batch completed; next step is release planning for v0.2.0. |
+| TAI-011 | Active | Codex | Maintenance rhythm | Keep the collaboration queue, public issues, and release readiness notes updated weekly | GitHub issue/release checks | 2026-07-06 heartbeat confirmed main is current, open PR count is zero, loyputh has write access, and v0.3.0 remains the latest release. |
 | TAI-012 | Done | loyputh | Testing | Introduce Vitest and unit test coverage for deterministic tax calculations | `npm run check` | Completed in PR #17; this also supports TAI-004. |
-| TAI-013 | Review | Codex | Performance | Track bundle size and add code splitting | `npm run check` | Implemented route-level lazy loading on `codex/lazy-load-feature-modules`; production entry chunk dropped from 1,242.11 kB to 220.24 kB and the Vite chunk warning was cleared. |
+| TAI-013 | Done | Codex | Performance | Track bundle size and add code splitting | `npm run check` | Completed in PR #36; production entry chunk dropped from 1,242.11 kB to 220.24 kB and the Vite chunk warning was cleared. |
 | TAI-014 | Done | Codex | Release | Publish `v0.2.0` framework extraction release | `npm run check`, GitHub release checks | Completed: `v0.2.0` published from `main`. |
 | TAI-015 | Done | Codex | Documentation | Add README screenshots and architecture diagram | README render check | Completed with dashboard, invoice workbench and AI assistant screenshots plus the README architecture diagram. |
-| TAI-016 | Review | Codex | Framework adapters | Define the public/private workflow adapter boundary for private-core workflows that connect back to Tax AI | `npm run check` | Issue #37; added adapter manifest/snapshot contracts and documentation on `codex/private-workflow-adapter-boundary`. |
+| TAI-016 | Done | Codex | Framework adapters | Define the public/private workflow adapter boundary for private-core workflows that connect back to Tax AI | `npm run check` | Completed in PR #38 with adapter manifest/snapshot contracts and private workflow boundary documentation. |
 
 ## Handoff Template
 
