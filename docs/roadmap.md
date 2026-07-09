@@ -24,7 +24,7 @@
 ## Phase 4: Production Connectors
 
 - Replace mock integrations with connector interfaces.
-- Add verified policy source metadata and citation requirements.
+- Add verified policy source metadata and citation requirements. Implemented in TAI-017; provider integration remains.
 - Support authority, banking, ecommerce, HR and accounting system adapters.
 - Add security review for API credentials and sensitive taxpayer data.
 
@@ -48,7 +48,7 @@ Next release focus:
 
 - Add additional README screenshots for module-specific views.
 - Promote private workflow adapter examples without exposing private workflow internals.
-- Add policy-source metadata for tax-sensitive outputs.
+- Integrate policy-source metadata into AI providers and tax-sensitive UI outputs.
 
 ## Public Demo
 

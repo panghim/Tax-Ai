@@ -40,6 +40,7 @@ This repository uses a lightweight queue so Cursor and Codex can work independen
 | TAI-014 | Done | Codex | Release | Publish `v0.2.0` framework extraction release | `npm run check`, GitHub release checks | Completed: `v0.2.0` published from `main`. |
 | TAI-015 | Done | Codex | Documentation | Add README screenshots and architecture diagram | README render check | Completed with dashboard, invoice workbench and AI assistant screenshots plus the README architecture diagram. |
 | TAI-016 | Done | Codex | Framework adapters | Define the public/private workflow adapter boundary for private-core workflows that connect back to Tax AI | `npm run check` | Completed in PR #38 with adapter manifest/snapshot contracts and private workflow boundary documentation. |
+| TAI-017 | Review | Codex | Policy governance | Add verified policy-source metadata contracts and production-readiness validation for tax-sensitive outputs | `npm run check` | Implemented with deterministic validation and tests; awaiting PR review for issue #44. |
 
 ## Handoff Template
 

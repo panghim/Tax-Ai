@@ -2,6 +2,15 @@
 
 This log records lightweight maintenance passes for Tax AI. It is intended to keep the open source project visibly maintained without creating noisy code churn.
 
+## 2026-07-08
+
+### Policy Governance
+
+- Opened issue #44 as TAI-017 for verified policy-source metadata.
+- Added provider-neutral policy source and tax-sensitive output contracts.
+- Added deterministic checks for verification state, HTTPS sources, jurisdiction, recency and effective dates.
+- Added unit tests and documented that validation does not replace qualified human review.
+
 ## 2026-07-06
 
 ### Repository Health

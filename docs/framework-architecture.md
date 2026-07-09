@@ -29,8 +29,11 @@ The legacy domain types are still in `types.ts`. New framework-level contracts l
 - `CollaborationEvent`: an event envelope for human, Cursor, Codex and system actions.
 - `TaxAiWorkspaceState`: the current app state boundary used for future persistence and backend APIs.
 - `PrivateWorkflowAdapterManifest` and `WorkflowAdapterSnapshot`: the public contract for private-core workflows that should integrate with Tax AI without exposing customer data, credentials or proprietary parser internals.
+- `PolicySourceMetadata` and `TaxSensitiveOutput`: provider-neutral metadata for policy-sensitive results, including issuer, jurisdiction, effective dates, verification state, disclaimer and mandatory human review.
 
 `framework/moduleRegistry.ts` maps the existing screens into framework modules. This registry is the preferred place to add new horizontal capabilities before editing navigation or large components.
+
+`framework/policySources.ts` also provides deterministic production-readiness validation. The validator rejects missing or unverified sources, insecure URLs, stale retrieval dates, jurisdiction mismatches and policies outside their effective window. Passing this validator is a framework gate only; it does not certify the underlying tax advice.
 
 ## Integration Direction
 
@@ -49,3 +52,4 @@ Future finance/tax human-AI collaboration frameworks should integrate through th
 - Avoid adding more responsibilities to large screens. Extract services or module-specific subcomponents first.
 - Domain calculations must be deterministic and testable before being used in declarations or risk scoring.
 - Policy-sensitive advice must carry source, date and jurisdiction metadata before being labeled as production-ready.
+- Policy metadata validation never replaces review by a qualified human or verification against the issuing authority.
