@@ -2,6 +2,15 @@
 
 This log records lightweight maintenance passes for Tax AI. It is intended to keep the open source project visibly maintained without creating noisy code churn.
 
+## 2026-07-27
+
+### Policy Governance Follow-up
+
+- Confirmed PR #45 remains open with passing CI and issue #44 tracks TAI-017.
+- Connected policy-source governance to AI provider responses through `services/ai/policyGovernance.ts`.
+- Added provider-level tests for unverified grounding sources, explicitly verified policy sources and missing-source readiness failures.
+- Refreshed the collaboration queue and roadmap so the next review step is clear.
+
 ## 2026-07-08
 
 ### Policy Governance

@@ -35,6 +35,8 @@ The legacy domain types are still in `types.ts`. New framework-level contracts l
 
 `framework/policySources.ts` also provides deterministic production-readiness validation. The validator rejects missing or unverified sources, insecure URLs, stale retrieval dates, jurisdiction mismatches and policies outside their effective window. Passing this validator is a framework gate only; it does not certify the underlying tax advice.
 
+`services/ai/policyGovernance.ts` connects these contracts to model providers. Search or grounding results are wrapped as unverified policy sources by default, while callers may pass explicitly verified `PolicySourceMetadata` records when a human maintainer or trusted integration has checked the issuing authority. Provider responses expose the resulting governance object so downstream UI or workflow adapters can block production use until validation passes.
+
 ## Integration Direction
 
 Future finance/tax human-AI collaboration frameworks should integrate through these seams:
@@ -42,7 +44,7 @@ Future finance/tax human-AI collaboration frameworks should integrate through th
 1. Data boundary: use `TaxAiWorkspaceState` for snapshots and `CollaborationEvent` for activity streams.
 2. Capability boundary: register new modules or replace existing capabilities through `TAX_AI_MODULES`.
 3. Evidence boundary: route important artifacts into the evidence ledger interface before connecting a real blockchain or notary service.
-4. Assistant boundary: move Gemini, DeepSeek, Doubao and future models behind a provider interface with consistent citations and risk disclaimers.
+4. Assistant boundary: keep Gemini, DeepSeek, Doubao and future models behind the provider interface, and route tax-sensitive responses through policy-source governance before production use.
 5. Backend boundary: migrate localStorage state to API-backed persistence using the SQL/Prisma schema drafts.
 6. Private workflow boundary: connect commercial workflows through safe manifests and snapshots, documented in `docs/private-workflow-adapters.md`.
 

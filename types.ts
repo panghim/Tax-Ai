@@ -1,3 +1,8 @@
+import type {
+  PolicySourceValidationIssue,
+  TaxSensitiveOutput,
+} from './framework/policySources';
+
 export enum InvoiceType {
   VAT_SPECIAL = 'VAT_SPECIAL', // 增值税专用发票
   VAT_NORMAL = 'VAT_NORMAL',   // 增值税普通发票
@@ -120,6 +125,11 @@ export interface ChatMessage {
 export interface ChatResponse {
   text: string;
   sources?: Array<{ title: string; uri: string }>;
+  governance?: {
+    taxSensitiveOutput: TaxSensitiveOutput<string>;
+    validationIssues: PolicySourceValidationIssue[];
+    productionReady: boolean;
+  };
 }
 
 // AI Models

@@ -1,5 +1,6 @@
 import { AIProvider, AIProviderConfig, AIProviderType, AIChatRequest } from './provider.interface';
 import { ChatResponse } from '../../types';
+import { createTaxAdviceGovernance } from './policyGovernance';
 
 export const DEEPSEEK_PROVIDER_CONFIG: AIProviderConfig = {
   type: AIProviderType.DEEPSEEK,
@@ -17,7 +18,14 @@ export class DeepSeekProvider implements AIProvider {
   async chat(request: AIChatRequest): Promise<ChatResponse> {
     try {
       const text = await this.mockDeepSeekResponse(request.question);
-      return { text };
+      return {
+        text,
+        governance: createTaxAdviceGovernance(text, {
+          jurisdiction: request.jurisdiction,
+          generatedAt: request.generatedAt,
+          verifiedPolicySources: request.verifiedPolicySources,
+        }),
+      };
     } catch (error) {
       console.error("DeepSeek chat error:", error);
       return { text: "An error occurred while contacting the DeepSeek AI." };

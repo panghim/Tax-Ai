@@ -1,4 +1,5 @@
 import { ChatResponse, KnowledgeItem } from '../../types';
+import type { PolicySourceMetadata } from '../../framework/policySources';
 
 export enum AIProviderType {
   GEMINI = 'gemini',
@@ -20,8 +21,11 @@ export interface AIProviderConfig {
 export interface AIChatRequest {
   question: string;
   contextData?: string;
+  jurisdiction?: string;
+  generatedAt?: string;
   useSearch?: boolean;
   knowledgeBase?: KnowledgeItem[];
+  verifiedPolicySources?: PolicySourceMetadata[];
   thinkingBudget?: number;
 }
 
