@@ -54,3 +54,5 @@ export const aiProviderRegistry = new DefaultAIProviderRegistry();
 
 export { GeminiProvider, DeepSeekProvider, DoubaoProvider, MockProvider };
 export { GEMINI_PROVIDER_CONFIGS, DEEPSEEK_PROVIDER_CONFIG, DOUBAO_PROVIDER_CONFIG, MOCK_PROVIDER_CONFIG };
+export { createTaxAdviceGovernance, TAX_ADVICE_DISCLAIMER } from './policyGovernance';
+export type { GroundingSource, TaxAdviceGovernanceOptions } from './policyGovernance';

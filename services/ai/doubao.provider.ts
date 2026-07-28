@@ -1,5 +1,6 @@
 import { AIProvider, AIProviderConfig, AIProviderType, AIChatRequest } from './provider.interface';
 import { ChatResponse } from '../../types';
+import { createTaxAdviceGovernance } from './policyGovernance';
 
 export const DOUBAO_PROVIDER_CONFIG: AIProviderConfig = {
   type: AIProviderType.DOUBAO,
@@ -17,7 +18,14 @@ export class DoubaoProvider implements AIProvider {
   async chat(request: AIChatRequest): Promise<ChatResponse> {
     try {
       const text = await this.mockDoubaoResponse(request.question);
-      return { text };
+      return {
+        text,
+        governance: createTaxAdviceGovernance(text, {
+          jurisdiction: request.jurisdiction,
+          generatedAt: request.generatedAt,
+          verifiedPolicySources: request.verifiedPolicySources,
+        }),
+      };
     } catch (error) {
       console.error("Doubao chat error:", error);
       return { text: "An error occurred while contacting the Doubao AI." };

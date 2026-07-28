@@ -8,6 +8,19 @@ import {
   TaxSummary,
 } from '../types';
 
+export type {
+  PolicySourceMetadata,
+  PolicySourceType,
+  PolicySourceValidationIssue,
+  PolicySourceValidationOptions,
+  PolicySourceVerificationStatus,
+  TaxSensitiveOutput,
+} from './policySources';
+export {
+  isTaxSensitiveOutputProductionReady,
+  validateTaxSensitiveOutput,
+} from './policySources';
+
 export type FrameworkModuleId =
   | 'dashboard'
   | 'invoice-workbench'

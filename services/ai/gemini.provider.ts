@@ -1,6 +1,7 @@
 import { AIProvider, AIProviderConfig, AIProviderType, AIChatRequest } from './provider.interface';
 import { ChatResponse } from '../../types';
 import { GoogleGenAI, Type } from '@google/genai';
+import { createTaxAdviceGovernance } from './policyGovernance';
 
 const apiKey = process.env.GEMINI_API_KEY || '';
 const ai = new GoogleGenAI({ apiKey });
@@ -88,7 +89,16 @@ export class GeminiProvider implements AIProvider {
           .filter((web: any) => web && web.uri && web.title);
       }
 
-      return { text, sources };
+      return {
+        text,
+        sources,
+        governance: createTaxAdviceGovernance(text, {
+          jurisdiction: request.jurisdiction,
+          generatedAt: request.generatedAt,
+          groundingSources: sources,
+          verifiedPolicySources: request.verifiedPolicySources,
+        }),
+      };
     } catch (error) {
       console.error("Gemini chat error:", error);
       return { text: "An error occurred while contacting the Gemini AI." };

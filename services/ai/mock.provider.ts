@@ -1,5 +1,6 @@
 import { AIProvider, AIProviderConfig, AIProviderType, AIChatRequest } from './provider.interface';
 import { ChatResponse } from '../../types';
+import { createTaxAdviceGovernance } from './policyGovernance';
 
 export const MOCK_PROVIDER_CONFIG: AIProviderConfig = {
   type: AIProviderType.MOCK,
@@ -18,15 +19,22 @@ export class MockProvider implements AIProvider {
     await new Promise(resolve => setTimeout(resolve, 1000));
     
     const response = this.generateMockResponse(request.question);
+    const sources = [
+      {
+        title: 'Mock Source 1',
+        uri: 'https://example.com/mock-source-1'
+      }
+    ];
     
     return {
       text: response,
-      sources: [
-        {
-          title: 'Mock Source 1',
-          uri: 'https://example.com/mock-source-1'
-        }
-      ]
+      sources,
+      governance: createTaxAdviceGovernance(response, {
+        jurisdiction: request.jurisdiction,
+        generatedAt: request.generatedAt,
+        groundingSources: sources,
+        verifiedPolicySources: request.verifiedPolicySources,
+      }),
     };
   }
 
